@@ -1,0 +1,74 @@
+AUTOAVALIAÇÃO DO ALUNO - Mini Desafio Profissional Inicial
+
+Descrição do Sistema:
+O mini sistema desenvolvido consiste em um conjunto de páginas PHP interligadas que
+mantêm informações do usuário através de sessão e cookie, permitindo navegação entre
+páginas com dados persistentes.
+
+Principais Funcionalidades:
+
+1. Login e Logout:
+   - Página inicial (index.php) permite ao usuário inserir seu nome
+   - O nome é armazenado na sessão PHP ($_SESSION['usuario_nome'])
+   - Logout destrói a sessão e retorna à página inicial
+
+2. Sessão PHP:
+   - Utilizada para manter o nome do usuário logado
+   - Dados persistem enquanto o navegador estiver aberto
+   - Verificada via função usuarioLogada() em todas as páginas
+
+3. Cookie para preferência de tema:
+   - Armazenada no navegador do usuário com validade de 30 dias
+   - Controla entre tema "claro" e "escuro"
+   - Utiliza setcookie() com parâmetro de expiração time() + (30 * 24 * 60 * 60)
+   - Lida via $_COOKIE['tema_preferido'] nas páginas subsequentes
+
+4. Navegação entre páginas:
+   - Menu principal presente em todas as páginas (index.php, perfil.php, preferencias.php)
+   - Links para: Início, Perfil e Preferências
+   - Redirecionamento automático quando não estiver logado
+
+5. Interface organizada:
+   - Sistema com tema claro/escuro com transição suave
+   - Cards organizados com informações claras
+   - Feedback visual consistente entre páginas
+
+Avaliação das Capacidades:
+
+(C) - Reconheceu o conceito de sessão e cookie:
+   ✓ Compreendi que sessão armazena dados no servidor (identificada por session_id)
+   ✓ Compreendi que cookie armazena dados no navegador do usuário
+   ✓ Utilizei ambas as técnicas de forma adequada ao contexto
+
+(D) - Utilizou sessão e include corretamente:
+   ✓require_once 'config.php' usado em todas as páginas para incluir funções auxiliares
+   ✓ Funções modulares (usuarioLogada(), obterNomeUsuario(), obterTema(), definirTema())
+   ✓ Estrutura organizada com arquivos separados por responsabilidade
+
+(C) - Entendeu a navegação entre páginas:
+   ✓ Menu de navegação presente em todas as páginas
+   ✓ Redirecionamentos apropriados (header('Location: ...'))
+   ✓ Verificação de login protegendo páginas restritas
+
+(D) - Organizou arquivos do sistema:
+   ✓ 4 arquivos PHP principais: config.php, index.php, perfil.php, preferencias.php
+   ✓ Cada arquivo tem responsabilidade definida
+   ✓ Código comentado e organizado seguindo boas práticas
+
+Autoavaliação Pessoal:
+Sim, consigo manter dados entre páginas utilizando sessão e cookie de forma eficaz.
+Sei diferenciar quando usar cada uma: sessão para dados do usuário logado (server-side),
+cookie para preferências do usuário (client-side, persistência maior).
+
+Meu código está organizado como um sistema real com:
+- Arquitetura modular (config.php com funções auxiliares)
+- Navegação entre páginas conectadas
+- Tratamento de estado (login/logout, tema persistente)
+- Interface consistente e responsiva
+
+O sistema cumpre todos os requisitos mínimos do desafio:
+✓ Uso de sessão para armazenar dados
+✓ Uso de cookie para alguma preferência
+✓ Pelo menos 2 arquivos incluídos (config.php incluído em 3 páginas)
+✓ Código comentado e organizado
+✓ Exemplos de navegação entre páginas e contexto de usuário
